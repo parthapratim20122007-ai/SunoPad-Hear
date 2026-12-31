@@ -12,8 +12,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout source
+      - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Extract Android project
+        run: |
+          unzip -q SunoPad-Android-Hear.zip -d /tmp/sunopad
+          cp -a /tmp/sunopad/SunoPad-Android-Hear/. .
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
